@@ -1,5 +1,5 @@
 -- =========================================================================
--- VENDORFLOW - MIGRACION INICIAL REVISADA
+-- CLEARVENDOR - MIGRACION INICIAL REVISADA
 -- Supabase / PostgreSQL 15+
 -- Version 1.1 (revisa la 1.0)
 --
@@ -24,7 +24,7 @@
 --   * Limitar al "responsable de centro" a sus centros (member_site_scopes).
 --   * Plantillas de requisitos por actividad/centro y generacion automatica.
 --
--- Probar SIEMPRE en vendorflow-dev con usuarios reales de Supabase antes de
+-- Probar SIEMPRE en clearvendor-dev con usuarios reales de Supabase antes de
 -- subir documentacion real. Las politicas de Storage solo pueden probarse
 -- en Supabase.
 -- =========================================================================
@@ -1137,13 +1137,13 @@ grant select on public.documents_overview, public.supplier_site_compliance to au
 -- Documentos del centro: <organization_id>/site/<site_document_id>/<archivo>
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('vendorflow-documents', 'vendorflow-documents', false, 10485760,
+values ('clearvendor-documents', 'clearvendor-documents', false, 10485760,
         array['application/pdf','image/jpeg','image/png'])
 on conflict (id) do nothing;
 
-create policy vf_storage_select on storage.objects for select to authenticated
+create policy cv_storage_select on storage.objects for select to authenticated
 using (
-  bucket_id = 'vendorflow-documents'
+  bucket_id = 'clearvendor-documents'
   and (
     private.try_uuid((storage.foldername(name))[1]) in (select private.orgs_with('read'))
     or private.try_uuid((storage.foldername(name))[2]) in (select private.my_supplier_ids())
@@ -1155,9 +1155,9 @@ using (
 
 -- Subida: la org de la ruta debe ser gestionable por el usuario, o el
 -- contratista de la ruta debe ser suyo Y pertenecer a esa org.
-create policy vf_storage_insert on storage.objects for insert to authenticated
+create policy cv_storage_insert on storage.objects for insert to authenticated
 with check (
-  bucket_id = 'vendorflow-documents'
+  bucket_id = 'clearvendor-documents'
   and (
     private.try_uuid((storage.foldername(name))[1]) in (select private.orgs_with('manage'))
     -- OJO: dentro de la subconsulta hay que calificar "objects.name";

@@ -207,7 +207,7 @@ export default async function PartnersPage({ searchParams }: { searchParams: Pro
           {isAdmin && (
             <div className="grid">
               <section className="card">
-                <h3>Pedir acceso a un cliente que ya usa VendorFlow</h3>
+                <h3>Pedir acceso a un cliente que ya usa ClearVendor</h3>
                 <ActionForm action={requestClientAccess} submitLabel="Enviar solicitud" pendingLabel="Enviando…">
                   <label className="field">
                     <span>CIF/NIF del cliente</span>

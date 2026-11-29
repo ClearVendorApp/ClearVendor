@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PGURL="${PGURL:-postgres://postgres@localhost:5432}"
-DB="vf_test_$$"
+DB="cv_test_$$"
 status=0
 for test in supabase/tests/0[0-9][1-9]_*.sql; do
   psql "$PGURL/postgres" -qc "drop database if exists $DB" -c "create database $DB" >/dev/null

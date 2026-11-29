@@ -1,5 +1,5 @@
 -- =========================================================================
--- VENDORFLOW - MIGRACION 002: funciones de lectura para la aplicacion web
+-- CLEARVENDOR - MIGRACION 002: funciones de lectura para la aplicacion web
 -- Requiere la 001 (v1.1).
 --
 --   * CIF normalizado (mayusculas, sin espacios ni guiones) y unico por pais,

@@ -11,7 +11,7 @@ export default async function LoginPage({
   return (
     <main className="container narrow">
       <div className="card">
-        <h1>VendorFlow</h1>
+        <h1>ClearVendor</h1>
         <p className="muted">
           Entra o crea tu cuenta con tu email de trabajo. Te enviaremos un enlace; no hace falta contraseña.
         </p>

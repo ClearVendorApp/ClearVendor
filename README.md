@@ -1,4 +1,6 @@
-# VendorFlow
+# ClearVendor
+
+> Antes llamado VendorFlow (renombrado el 29-11-2026).
 
 Gestión documental de contratistas y proveedores (CAE / PRL), con canal partner
 multiempresa: un servicio de prevención puede gestionar a varios clientes, pero
@@ -28,9 +30,9 @@ src/server/            Acciones del servidor (llaman a las funciones RPC)
 src/lib/               Sesión de Supabase, permisos, utilidades
 ```
 
-## Puesta en marcha con Supabase (vendorflow-dev)
+## Puesta en marcha con Supabase (clearvendor-dev)
 
-1. En https://supabase.com crea un proyecto llamado `vendorflow-dev`, región
+1. En https://supabase.com crea un proyecto llamado `clearvendor-dev`, región
    **Europa (Frankfurt, eu-central-1)** o **Irlanda (eu-west-1)**.
 2. **SQL Editor** → pega y ejecuta, en este orden:
    - `supabase/migrations/20261129000001_init_v1_1.sql`
@@ -70,4 +72,4 @@ o tocar datos de otra. GitHub Actions lo ejecuta en cada cambio.
 - Envío automático de los emails de invitación (hoy se copia el enlace).
 - `member_site_scopes` (responsable de centro limitado a sus centros), plantillas de requisitos, avisos con pg_cron.
 - Stripe (suscripciones) y n8n (automatizaciones).
-- Comprobar en `vendorflow-dev` las políticas de Storage y Auth reales.
+- Comprobar en `clearvendor-dev` las políticas de Storage y Auth reales.

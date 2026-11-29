@@ -13,7 +13,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <header className="topbar">
         <div className="topbar-inner">
           <Link href="/panel" className="brand">
-            VendorFlow
+            ClearVendor
           </Link>
           <form action={switchOrganization} className="row">
             <label className="sr-only" htmlFor="org-switch">

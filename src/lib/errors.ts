@@ -4,7 +4,7 @@ const KNOWN: [RegExp, string][] = [
   [/No autenticado/i, "Tu sesión ha caducado. Vuelve a entrar."],
   [/Sin permiso de revision/i, "No tienes permiso para revisar documentos aquí."],
   [/Sin permiso/i, "No tienes permiso para hacer esto en esta organización."],
-  [/Ya existe una organizacion con ese CIF/i, "Ya existe una organización con ese CIF/NIF en VendorFlow."],
+  [/Ya existe una organizacion con ese CIF/i, "Ya existe una organización con ese CIF/NIF en ClearVendor."],
   [/El nombre debe tener/i, "El nombre debe tener entre 2 y 200 caracteres."],
   [/CIF\/NIF no parece valido/i, "El CIF/NIF no parece válido."],
   [/Invitacion no valida o caducada/i, "Esta invitación ya se ha usado o ha caducado. Pide una nueva."],

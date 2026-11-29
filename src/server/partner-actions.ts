@@ -77,7 +77,7 @@ export async function requestClientAccess(_prev: ActionResult | null, formData: 
     return {
       ok: false,
       message:
-        "No se ha podido enviar la solicitud. Comprueba el CIF/NIF o si ya tienes una solicitud o un acceso con esa empresa. Si tu cliente aún no usa VendorFlow, crea su espacio.",
+        "No se ha podido enviar la solicitud. Comprueba el CIF/NIF o si ya tienes una solicitud o un acceso con esa empresa. Si tu cliente aún no usa ClearVendor, crea su espacio.",
     };
   }
   return done("Solicitud enviada. El cliente la verá en su apartado Partners y decidirá qué permisos te concede.");

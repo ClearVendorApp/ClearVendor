@@ -19,7 +19,7 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
     return (
       <main className="container narrow">
         <div className="card">
-          <h1>Te han invitado a VendorFlow</h1>
+          <h1>Te han invitado a ClearVendor</h1>
           <p>Entra con el email en el que has recibido la invitación para aceptarla.</p>
           <Link className="btn btn-primary" href={`/login?next=${encodeURIComponent(here)}`}>
             Entrar para aceptar

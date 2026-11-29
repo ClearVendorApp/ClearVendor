@@ -131,10 +131,10 @@ select t_raises('Contratista no puede subir a otra organizacion', format($$inser
 select t_raises('Contratista no puede revisar', format($$select review_document(%L,'accepted')$$, :'doc1'));
 
 -- Storage
-insert into storage.objects(bucket_id,name) values ('vendorflow-documents', :'org_c'||'/'||:'sup1'||'/'||:'doc1'||'/aeat.pdf');
+insert into storage.objects(bucket_id,name) values ('clearvendor-documents', :'org_c'||'/'||:'sup1'||'/'||:'doc1'||'/aeat.pdf');
 select t_ok('Contratista sube el archivo a su carpeta', true);
-select t_raises('Contratista no sube a carpeta de otro contratista', format($$insert into storage.objects(bucket_id,name) values ('vendorflow-documents', %L)$$, :'org_c'||'/'||:'sup2'||'/x/y.pdf'));
-select t_raises('Contratista no sube con org cambiada en la ruta', format($$insert into storage.objects(bucket_id,name) values ('vendorflow-documents', %L)$$, :'org_d'||'/'||:'sup1'||'/x/y.pdf'));
+select t_raises('Contratista no sube a carpeta de otro contratista', format($$insert into storage.objects(bucket_id,name) values ('clearvendor-documents', %L)$$, :'org_c'||'/'||:'sup2'||'/x/y.pdf'));
+select t_raises('Contratista no sube con org cambiada en la ruta', format($$insert into storage.objects(bucket_id,name) values ('clearvendor-documents', %L)$$, :'org_d'||'/'||:'sup1'||'/x/y.pdf'));
 select t_as(:'D','d@otra.es');
 select t_ok('D no ve archivos de Cliente en Storage', not exists(select 1 from storage.objects));
 select t_ok('D no ve documentos de Cliente', not exists(select 1 from documents));

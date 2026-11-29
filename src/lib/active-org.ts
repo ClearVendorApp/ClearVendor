@@ -1,6 +1,6 @@
 import type { MyOrganization } from "@/lib/types";
 
-export const ACTIVE_ORG_COOKIE = "vf_org";
+export const ACTIVE_ORG_COOKIE = "cv_org";
 
 /**
  * Elige la organizacion activa: la de la cookie si el usuario sigue teniendo

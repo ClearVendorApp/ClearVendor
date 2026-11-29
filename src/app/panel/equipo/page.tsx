@@ -31,7 +31,7 @@ export default async function TeamPage() {
   return (
     <>
       <h1>Equipo</h1>
-      <p className="muted">Personas de {active.name} con acceso a VendorFlow.</p>
+      <p className="muted">Personas de {active.name} con acceso a ClearVendor.</p>
 
       <section className="card">
         <div className="table-wrap">
