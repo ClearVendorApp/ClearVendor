@@ -24,7 +24,8 @@ grant usage on schema storage to anon, authenticated, service_role;
 grant select, insert, update, delete on storage.objects to authenticated;
 grant execute on function storage.foldername(text) to authenticated;
 
--- Supabase grants table privileges on public to API roles by default.
-alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+-- Proyectos nuevos de Supabase: SIN permisos automaticos sobre tablas
+-- (antes se daban "grant all" a anon/authenticated). La migracion 004 fija
+-- los permisos de forma explicita, asi que las pruebas valen para ambos casos.
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 grant usage on schema public to anon, authenticated, service_role;
