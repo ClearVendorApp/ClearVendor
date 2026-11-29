@@ -34,16 +34,20 @@ src/lib/               Sesión de Supabase, permisos, utilidades
 
 1. En https://supabase.com crea un proyecto llamado `clearvendor-dev`, región
    **Europa (Frankfurt, eu-central-1)** o **Irlanda (eu-west-1)**.
-2. **SQL Editor** → pega y ejecuta, en este orden:
-   - `supabase/migrations/20261129000001_init_v1_1.sql`
-   - `supabase/migrations/20261129000002_app_onboarding.sql`
+2. **SQL Editor** → *New query* → pega entero `supabase/instalar/instalar_en_supabase.sql`
+   y pulsa **Run**. Instala todas las migraciones en una transacción (todo o nada).
+   Si Supabase avisa de que la consulta tiene operaciones potencialmente destructivas,
+   confirma: son los permisos que cierran el acceso.
+3. **SQL Editor** → *New query* → pega `supabase/verificacion/verificar_en_supabase.sql`
+   y pulsa **Run**. La primera fila debe decir **TODO OK**. Crea datos de prueba,
+   comprueba el aislamiento entre empresas (también en Storage) y lo deshace todo.
 
    No ejecutes nada de `supabase/tests/` en Supabase: el fichero `000_stub…` solo
    simula Supabase para las pruebas locales.
-3. **Authentication → URL Configuration**:
+4. **Authentication → URL Configuration**:
    - Site URL: `http://localhost:3000` (y más adelante la dirección real).
    - Redirect URLs: `http://localhost:3000/auth/callback` (y la de producción).
-4. **Project Settings → API**: copia `Project URL` y la clave `anon public` en
+5. **Project Settings → API**: copia `Project URL` y la clave `anon public` en
    un fichero `.env.local` (usa `.env.example` como plantilla).
    **La clave `service_role` no se usa en esta aplicación y no debe compartirse.**
 

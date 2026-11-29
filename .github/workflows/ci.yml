@@ -18,6 +18,8 @@ jobs:
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
+      - name: El fichero de instalacion esta al dia
+        run: bash scripts/build-install.sh && git diff --exit-code supabase/instalar/
       - name: Pruebas de seguridad de la base de datos
         env:
           PGURL: postgres://postgres:postgres@localhost:5432
