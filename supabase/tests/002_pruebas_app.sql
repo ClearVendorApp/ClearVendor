@@ -56,6 +56,13 @@ select t_ok('Anonimo no puede ejecutar ninguna funcion de la app', not (
   or has_function_privilege('anon','public.list_partner_relationships(uuid)','execute')
   or has_function_privilege('anon','public.invitation_preview(text)','execute')
   or has_function_privilege('anon','public.request_client_access(uuid,text,jsonb)','execute')));
+select t_ok('Ninguna funcion interna (private) es ejecutable por anon',
+  not exists (select 1 from pg_proc p join pg_namespace s on s.oid = p.pronamespace
+              where s.nspname = 'private' and has_function_privilege('anon', p.oid, 'execute')));
+select t_ok('Usuarios solo ejecutan las funciones internas que usan las politicas',
+  (select array_agg(p.proname::text order by p.proname) from pg_proc p join pg_namespace s on s.oid = p.pronamespace
+   where s.nspname = 'private' and has_function_privilege('authenticated', p.oid, 'execute'))
+  = array['has_cap','is_supplier_user','my_supplier_ids','norm_tax_id','orgs_with','role_allows','try_uuid']);
 select t_as(:'A','a@cliente.es');
 update organizations set tax_id = ' a 11111111 ' where id=:'org_c';
 select t_ok('Editar el CIF lo vuelve a normalizar', (select tax_id from organizations where id=:'org_c')='A11111111');
