@@ -9,6 +9,15 @@ export function supabaseEnv() {
   return { url, anonKey };
 }
 
-export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+/**
+ * Direccion publica de la app, para los enlaces de los emails y las invitaciones.
+ * Orden: NEXT_PUBLIC_SITE_URL (dominio propio) > dominio de produccion de Vercel
+ * > URL del despliegue de Vercel > localhost en desarrollo.
+ */
+export function siteUrl(env: Record<string, string | undefined> = process.env): string {
+  const explicit = env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+  const vercel = env.VERCEL_PROJECT_PRODUCTION_URL?.trim() || env.VERCEL_URL?.trim();
+  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  return "http://localhost:3000";
 }
