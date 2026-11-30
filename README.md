@@ -20,6 +20,27 @@ cada cliente tiene su espacio independiente y decide qué permisos le da.
 - Permisos calculados siempre en la base de datos (RLS + funciones). La interfaz
   solo oculta botones; aunque alguien llame a la API directamente, la base de datos lo bloquea.
 
+## Qué incluye la fase 2 (proveedores y documentación)
+
+- **Proveedores**: alta, edición y archivo; CIF normalizado y único dentro de cada organización.
+- **Documentos requeridos**: categorías de proveedor (p. ej. «Limpieza») con los documentos que pide
+  cada una. Al asignar la categoría se crean los requisitos del proveedor; al cambiarla se ajustan
+  (lo ya entregado se conserva). También se puede pedir un documento suelto a un proveedor.
+- **Catálogo** de 10 tipos de documento habituales en España (Seguridad Social, AEAT art. 43, RNT,
+  RC, modalidad preventiva, evaluación de riesgos, REA, CIF, alta censal, encargo RGPD) y tipos propios.
+- **Subida de archivos** (PDF/JPG/PNG, 10 MB) directamente del navegador a Storage en
+  `org/proveedor/documento/archivo`; las políticas de Storage deciden quién puede subir y leer.
+  Se abren con un enlace firmado de 1 minuto.
+- **Fechas**: emisión y caducidad; si solo se indica la emisión, la caducidad se calcula con la
+  validez habitual del tipo. Revisión: aceptar o rechazar (con motivo).
+- **Estado** calculado en la base de datos (vistas `requirement_compliance` y `supplier_compliance`):
+  vigente, por caducar (30 días), caducado, pendiente de revisar, rechazado, falta; y por proveedor:
+  al día, por caducar, no al día, sin documentos pedidos.
+- **Panel**: contadores por estado, qué falta y qué caduca en los próximos 30 días.
+
+Preparado para la fase 3 (recordatorios y portal del proveedor): `requirement_compliance` ya dice
+qué falta y qué caduca; `notifications.dedupe_key`, `supplier_invitations` y `supplier_users` existen.
+
 ## Estructura
 
 ```
@@ -51,6 +72,12 @@ src/lib/               Sesión de Supabase, permisos, utilidades
    un fichero `.env.local` (usa `.env.example` como plantilla).
    **La clave `service_role` no se usa en esta aplicación y no debe compartirse.**
 
+### Actualizar un Supabase ya instalado
+
+Cada migración nueva genera `supabase/instalar/actualizar_NNN_*.sql`. Pega solo las que falten,
+en orden, en **SQL Editor** y pulsa **Run**; después ejecuta otra vez la verificación (debe decir
+**TODO OK**). Hazlo **antes** de fusionar en `main`, porque Vercel publica la app al fusionar.
+
 ## Desarrollo
 
 ```bash
@@ -72,7 +99,8 @@ o tocar datos de otra. GitHub Actions lo ejecuta en cada cambio.
 
 ## Pendiente (siguientes entregas)
 
-- Contratistas, centros, requisitos, recepción y revisión de documentos, vencimientos.
+- Fase 3: recordatorios por email, avisos de caducidad y portal del proveedor sin cuenta.
+- Centros de trabajo en la interfaz (el modelo ya los tiene) y trabajadores.
 - Envío automático de los emails de invitación (hoy se copia el enlace).
 - `member_site_scopes` (responsable de centro limitado a sus centros), plantillas de requisitos, avisos con pg_cron.
 - Stripe (suscripciones) y n8n (automatizaciones).

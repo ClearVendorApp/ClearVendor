@@ -14,6 +14,16 @@ const KNOWN: [RegExp, string][] = [
   [/al menos un owner/i, "La organización debe conservar al menos un propietario activo."],
   [/no esta dada de alta como partner/i, "Esta organización no está dada de alta como partner."],
   [/El usuario no es miembro/i, "Esa persona no pertenece a la organización."],
+  [/El nombre del proveedor/i, "El nombre del proveedor debe tener entre 2 y 200 caracteres."],
+  [/Tipo de documento no valido/i, "Ese tipo de documento no está disponible en esta organización."],
+  [/Un rechazo necesita comentario/i, "Para rechazar un documento escribe el motivo."],
+  [/Transicion no permitida/i, "Ese documento ya no se puede cambiar a ese estado."],
+  [/suppliers_organization_id_tax_id_key/i, "Ya tienes un proveedor con ese CIF/NIF."],
+  [/uq_requirement_supplier_type_site/i, "Ese documento ya se le pide a este proveedor."],
+  [/uq_supplier_categories_name/i, "Ya existe una categoría con ese nombre."],
+  [/uq_document_types_org_name/i, "Ya existe un tipo de documento con ese nombre."],
+  [/category_document_types_pkey/i, "Esa categoría ya pide ese documento."],
+  [/row-level security/i, "No tienes permiso para hacer esto en esta organización."],
 ];
 
 /** Traduce los errores de la base de datos a mensajes claros, sin filtrar detalles internos. */
