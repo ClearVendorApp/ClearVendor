@@ -72,3 +72,22 @@ describe("pickActiveOrg", () => {
     expect(can(null, "read")).toBe(false);
   });
 });
+
+import { siteUrl } from "./env";
+
+describe("siteUrl", () => {
+  it("usa el dominio propio si esta configurado", () => {
+    expect(siteUrl({ NEXT_PUBLIC_SITE_URL: "https://app.clearvendor.eu/", VERCEL_URL: "x.vercel.app" })).toBe(
+      "https://app.clearvendor.eu",
+    );
+  });
+  it("en Vercel usa el dominio de produccion, no localhost", () => {
+    expect(siteUrl({ VERCEL_PROJECT_PRODUCTION_URL: "clear-vendor.vercel.app", VERCEL_URL: "clear-vendor-abc.vercel.app" })).toBe(
+      "https://clear-vendor.vercel.app",
+    );
+    expect(siteUrl({ VERCEL_URL: "clear-vendor-abc.vercel.app" })).toBe("https://clear-vendor-abc.vercel.app");
+  });
+  it("en desarrollo usa localhost", () => {
+    expect(siteUrl({})).toBe("http://localhost:3000");
+  });
+});
