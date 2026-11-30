@@ -45,6 +45,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </form>
           <nav className="nav" aria-label="Secciones">
             <Link href="/panel">Inicio</Link>
+            {can(active, "read") && <Link href="/panel/proveedores">Proveedores</Link>}
+            {can(active, "read") && <Link href="/panel/documentos-requeridos">Documentos requeridos</Link>}
             {can(active, "member") && <Link href="/panel/equipo">Equipo</Link>}
             {can(active, "member") && <Link href="/panel/partners">Partners</Link>}
           </nav>

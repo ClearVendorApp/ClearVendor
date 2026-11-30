@@ -20,6 +20,7 @@ declare
   up uuid := 'c1ea0000-0000-4000-8000-00000000000c'; -- owner del partner PRL
   ud uuid := 'c1ea0000-0000-4000-8000-00000000000d'; -- otra empresa ajena
   org_c uuid; org_p uuid; org_d uuid; rel uuid; sup uuid; tok text; n int; ok boolean; obj text;
+  cat uuid; doc uuid := 'c1ea0000-0000-4000-8000-0000000000f2';
 begin
   begin -- todo lo de dentro se deshace al final
 
@@ -69,6 +70,25 @@ begin
     end;
     insert into public.suppliers (organization_id, name, tax_id) values (org_c, 'Contrata Prueba SL', 'ZZ8888888B') returning id into sup;
     select token into tok from public.invite_member(org_c, 'beto@prueba.clearvendor.invalid', 'reviewer');
+
+    -- ---------- Proveedores y documentos (fase 2) ----------
+    res := res || jsonb_build_object('l', 'Catalogo de tipos de documento comunes instalado',
+      'ok', (select count(*) from public.document_types where is_global) >= 10, 'd', null);
+    insert into public.supplier_categories (organization_id, name) values (org_c, 'Categoria Prueba') returning id into cat;
+    insert into public.category_document_types (organization_id, category_id, document_type_id)
+      select org_c, cat, id from public.document_types where code = 'ES_SS_CORRIENTE';
+    update public.suppliers set category_id = cat where id = sup;
+    res := res || jsonb_build_object('l', 'Proveedores: al asignar la categoria se piden sus documentos',
+      'ok', exists (select 1 from public.requirement_compliance where supplier_id = sup and compliance_status = 'missing'), 'd', null);
+    res := res || jsonb_build_object('l', 'Proveedor sin documentos: aparece como no al dia',
+      'ok', (select overall_status from public.supplier_compliance where supplier_id = sup) = 'not_compliant', 'd', null);
+    insert into public.documents (id, organization_id, supplier_id, requirement_id, document_type_id, file_name, storage_path, expiry_date, uploaded_by)
+      select doc, org_c, sup, r.id, r.document_type_id, 'ss.pdf', org_c::text || '/' || sup::text || '/' || doc::text || '/ss.pdf',
+             current_date + 90, ua
+      from public.document_requirements r where r.supplier_id = sup;
+    perform public.review_document(doc, 'accepted');
+    res := res || jsonb_build_object('l', 'Documento aceptado y vigente: el proveedor pasa a estar al dia',
+      'ok', (select overall_status from public.supplier_compliance where supplier_id = sup) = 'compliant', 'd', null);
     reset role;
 
     -- archivo en Storage del cliente (lo crea el sistema, como si se hubiera subido)
@@ -105,6 +125,10 @@ begin
       'ok', not exists (select 1 from public.organizations where id = org_c), 'd', null);
     res := res || jsonb_build_object('l', 'Otra empresa no ve los contratistas del cliente',
       'ok', not exists (select 1 from public.suppliers where organization_id = org_c), 'd', null);
+    res := res || jsonb_build_object('l', 'Otra empresa no ve el estado de los proveedores ni las categorias del cliente',
+      'ok', not exists (select 1 from public.supplier_compliance where organization_id = org_c)
+            and not exists (select 1 from public.requirement_compliance where organization_id = org_c)
+            and not exists (select 1 from public.supplier_categories where organization_id = org_c), 'd', null);
     res := res || jsonb_build_object('l', 'Otra empresa no ve los archivos del cliente',
       'ok', not exists (select 1 from storage.objects where name = obj), 'd', null);
     begin

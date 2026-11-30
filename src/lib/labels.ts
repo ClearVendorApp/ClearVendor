@@ -11,7 +11,7 @@ export const ROLE_LABEL: Record<Role, string> = {
 export const ROLE_HELP: Record<Role, string> = {
   owner: "Control total, incluida la facturación y otros propietarios.",
   admin: "Gestiona el equipo, los partners y la configuración.",
-  manager: "Gestiona contratistas, centros, requisitos y documentos.",
+  manager: "Gestiona proveedores, documentos requeridos y documentación.",
   reviewer: "Acepta o rechaza la documentación recibida.",
   viewer: "Solo consulta.",
 };
@@ -19,9 +19,9 @@ export const ROLE_HELP: Record<Role, string> = {
 export const CAP_LABEL: Record<Cap, string> = {
   member: "Ver el equipo y la suscripción",
   admin: "Gestionar el equipo y los partners",
-  read: "Consultar centros, contratistas y documentos",
-  manage: "Gestionar requisitos y documentos",
-  suppliers: "Dar de alta y editar contratistas y centros",
+  read: "Consultar proveedores y su documentación",
+  manage: "Decidir qué documentos se piden y subir documentación",
+  suppliers: "Dar de alta y editar proveedores",
   review: "Aceptar o rechazar documentación",
   reports: "Ver informes e historial",
 };
